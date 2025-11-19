@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "django-bikram-sambat"
+version = "0.1.0"
+description = "Django and Django REST Framework fields for Bikram Sambat dates."
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT License"}
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Framework :: Django",
+    "Framework :: Django :: 4.2",
+    "Framework :: Django :: 5.0",
+]
+dependencies = [
+    "django>=4.2",
+    "djangorestframework>=3.14",
+    "bikram-sambat",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/yourusername/django-bikram-sambat"
+"Bug Tracker" = "https://github.com/yourusername/django-bikram-sambat/issues"
