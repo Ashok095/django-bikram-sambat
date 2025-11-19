@@ -14,11 +14,12 @@ class BSYearLookup(Lookup):
 
         # Start of the Bikram Sambat year
         start_bs_date = bikram_sambat.date(bs_year, 1, 1)
-        start_ad_date = start_bs_date.to_ad()
+        start_ad_date = start_bs_date.togregorian()
 
         # End of the Bikram Sambat year
         end_bs_date = bikram_sambat.date(bs_year + 1, 1, 1)
-        end_ad_date = end_bs_date.to_ad() - datetime.timedelta(days=1)
+        end_ad_date = end_bs_date.togregorian() - datetime.timedelta(days=1)
 
         params = [start_ad_date, end_ad_date]
         return '%s BETWEEN %%s AND %%s' % lhs, params
+

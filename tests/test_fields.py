@@ -16,7 +16,7 @@ def test_bs_date_field_save_and_retrieve():
     
     # Verify underlying storage (should be AD date)
     # 2080-01-01 BS is approx 2023-04-14 AD
-    ad_date = bs_date.to_ad()
+    ad_date = bs_date.togregorian()
     assert TestModel.objects.filter(bs_date=ad_date).exists()
 
 @pytest.mark.django_db
@@ -40,7 +40,7 @@ def test_bs_datetime_field_save_and_retrieve():
     assert obj.bs_datetime.minute == 30
     
     # Verify storage (AD datetime)
-    ad_dt = bs_dt.to_ad()
+    ad_dt = bs_dt.togregorian()
     # We can't easily filter by exact datetime due to potential microsecond differences, 
     # but we can check the type returned is bikram_sambat.datetime
     assert isinstance(obj.bs_datetime, bikram_sambat.datetime)

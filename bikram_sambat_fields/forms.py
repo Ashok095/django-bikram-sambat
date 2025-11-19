@@ -1,16 +1,31 @@
 from django import forms
+from django.core.exceptions import ValidationError
 import bikram_sambat
 
 class BSDateField(forms.DateField):
-    def clean(self, value):
-        python_date = super().clean(value)
-        if python_date is None:
+    def to_python(self, value):
+        if value in self.empty_values:
             return None
-        return bikram_sambat.date.from_ad(python_date)
+        if isinstance(value, bikram_sambat.date):
+            return value
+        try:
+            return bikram_sambat.date.fromisoformat(value)
+        except (ValueError, TypeError):
+            raise ValidationError(self.error_messages['invalid'], code='invalid')
 
 class BSDateTimeField(forms.DateTimeField):
-    def clean(self, value):
-        python_datetime = super().clean(value)
-        if python_datetime is None:
+    def to_python(self, value):
+        if value in self.empty_values:
             return None
-        return bikram_sambat.datetime.from_ad(python_datetime)
+        if isinstance(value, bikram_sambat.datetime):
+            return value
+        try:
+            # Try parsing with seconds
+            return bikram_sambat.datetime.strptime(value, '%Y-%m-%d %H:%M:%S')
+        except (ValueError, TypeError):
+            try:
+                # Try parsing without seconds or other formats if needed
+                return bikram_sambat.datetime.fromisoformat(value)
+            except (ValueError, TypeError):
+                raise ValidationError(self.error_messages['invalid'], code='invalid')
+
